@@ -1,4 +1,4 @@
-# Trial of the Business Logic Review action (milestone 1: placeholder Check Run).
+# Business Logic Review action (milestone 2: changed-file inventory, placeholder classification).
 # Uses pull_request (never pull_request_target) with least-privilege permissions,
 # and pins the action to a full commit SHA. No PR code is installed or executed.
 name: Business Logic Review
@@ -8,8 +8,9 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
-  contents: read
-  checks: write
+  contents: read # base-commit .business-logic-pr.yml
+  pull-requests: read # PR head and changed files
+  checks: write # create or update the Check Run
 
 concurrency:
   group: business-logic-review-${{ github.event.pull_request.number }}
@@ -21,6 +22,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Publish Business Logic Review
-        uses: umer-faiz-10p/business-logic-pr/apps/github-action@c2b8edb7705c0d5f4529e4b95d4dedfc75bff10d # main (M1)
+        uses: umer-faiz-10p/business-logic-pr/apps/github-action@323de30102525657dd260d04f9fd88456ed1d318 # M2 (PR #1)
         with:
           skip-drafts: "true"
