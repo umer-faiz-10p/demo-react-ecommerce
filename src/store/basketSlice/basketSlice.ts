@@ -8,6 +8,8 @@ const initialState: BasketState = {
   addItemStatus: 'idle',
 };
 
+const MAX_QUANTITY_PER_ITEM = 10;
+
 const updateLocalStorage = (items: BasketItem[]) => {
   localStorage.setItem('basket', JSON.stringify(items));
 };
@@ -38,8 +40,11 @@ const basketSlice = createSlice({
     updateItemQuantityInBasket(state, action: PayloadAction<{ id: number; quantity: number }>) {
       const item = state.items.find(item => item.id === action.payload.id);
       if (item) {
-        item.quantity = action.payload.quantity;
+        item.quantity = Math.min(action.payload.quantity, MAX_QUANTITY_PER_ITEM);
       }
+      // Items whose quantity drops to zero leave the basket
+      state.items = state.items.filter(item => item.quantity > 0);
+      updateLocalStorage(state.items);
     },
   },
 });

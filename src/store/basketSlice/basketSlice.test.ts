@@ -55,6 +55,16 @@ describe('basketSlice reducers', () => {
 
     expect(nextState.items[0].quantity).toBe(2);
   });
+
+  it('caps quantity at the per-item maximum and removes items set to zero', () => {
+    const withItem: BasketState = {
+      ...initialState,
+      items: [{ id: 1, name: 'Test Product', price: 50, quantity: 1 }],
+    };
+
+    expect(basketReducer(withItem, updateItemQuantityInBasket({ id: 1, quantity: 25 })).items[0].quantity).toBe(10);
+    expect(basketReducer(withItem, updateItemQuantityInBasket({ id: 1, quantity: 0 })).items).toHaveLength(0);
+  });
 });
 
 describe('selectTotalQuantity selector', () => {
