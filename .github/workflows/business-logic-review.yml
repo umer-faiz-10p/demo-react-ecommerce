@@ -1,0 +1,26 @@
+# Trial of the Business Logic Review action (milestone 1: placeholder Check Run).
+# Uses pull_request (never pull_request_target) with least-privilege permissions,
+# and pins the action to a full commit SHA. No PR code is installed or executed.
+name: Business Logic Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  checks: write
+
+concurrency:
+  group: business-logic-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Publish Business Logic Review
+        uses: umer-faiz-10p/business-logic-pr/apps/github-action@c2b8edb7705c0d5f4529e4b95d4dedfc75bff10d # main (M1)
+        with:
+          skip-drafts: "true"
