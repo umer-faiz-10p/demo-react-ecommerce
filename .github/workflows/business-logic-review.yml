@@ -28,6 +28,6 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Publish Business Logic Review
-        uses: umer-faiz-10p/business-logic-pr/apps/github-action@ab7c3766a154ef100e61d7dd457adbbfb1f36de7 # M3 (PR #2)
+        uses: umer-faiz-10p/business-logic-pr/apps/github-action@0570b8fdb5dc1fbcb0ff3cae8fbe4111c6e3b301 # M3 (PR #2)
         with:
           skip-drafts: "true"
